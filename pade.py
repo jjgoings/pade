@@ -67,7 +67,7 @@ def pade(time, signal, sigma=100.0, max_len=None, w_min=0.0, w_max=10.0, w_step=
         b = solve_toeplitz(
             (signal[N : 2 * N - 1], np.hstack((signal[1], signal[N - 1 : 1 : -1]))), d, check_finite=False
         )
-    except (ImportError, np.linalg.linalg.LinAlgError) as e:
+    except (ImportError, np.linalg.LinAlgError) as e:
         # OLD CODE: sometimes more stable
         # G[k,m] = signal[N - m + k] for m,k in range(1,N)
         G = signal[N + np.arange(1, N)[:, None] - np.arange(1, N)]
